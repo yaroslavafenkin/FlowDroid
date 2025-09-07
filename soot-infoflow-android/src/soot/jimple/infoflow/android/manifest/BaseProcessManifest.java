@@ -219,7 +219,7 @@ public abstract class BaseProcessManifest<A extends IActivity, S extends IServic
 		if (this.providers == null)
 			return EmptyComponentContainer.get();
 		return new EagerComponentContainer<>(
-				this.providers.stream().map(p -> factory.createContentProvider(p)).collect(Collectors.toList()));
+				this.providers.stream().map(p -> factory.createContentProvider(p)).filter(IContentProvider::isExported).collect(Collectors.toList()));
 	}
 
 	@Override
@@ -227,7 +227,7 @@ public abstract class BaseProcessManifest<A extends IActivity, S extends IServic
 		if (this.services == null)
 			return EmptyComponentContainer.get();
 		return new EagerComponentContainer<>(
-				services.stream().map(s -> factory.createService(s)).collect(Collectors.toList()));
+				services.stream().map(s -> factory.createService(s)).filter(IService::isExported).collect(Collectors.toList()));
 	}
 
 	/**
@@ -258,7 +258,7 @@ public abstract class BaseProcessManifest<A extends IActivity, S extends IServic
 		if (this.activities == null)
 			return EmptyComponentContainer.get();
 		return new EagerComponentContainer<>(
-				this.activities.stream().map(a -> factory.createActivity(a)).collect(Collectors.toList()));
+				this.activities.stream().map(a -> factory.createActivity(a)).filter(IAndroidComponent::isExported).collect(Collectors.toList()));
 	}
 
 	/**
@@ -275,7 +275,7 @@ public abstract class BaseProcessManifest<A extends IActivity, S extends IServic
 		if (this.receivers == null)
 			return EmptyComponentContainer.get();
 		return new EagerComponentContainer<>(
-				receivers.stream().map(r -> factory.createBroadcastReceiver(r)).collect(Collectors.toList()));
+				receivers.stream().map(r -> factory.createBroadcastReceiver(r)).filter(IAndroidComponent::isExported).collect(Collectors.toList()));
 	}
 
 	/**

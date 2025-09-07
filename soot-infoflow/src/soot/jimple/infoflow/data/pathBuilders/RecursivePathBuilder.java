@@ -153,8 +153,8 @@ public class RecursivePathBuilder extends AbstractAbstractionPathBuilder {
 				@Override
 				public void run() {
 					FastStack<Pair<Stmt, Set<Abstraction>>> initialStack = new FastStack<Pair<Stmt, Set<Abstraction>>>();
-					initialStack.push(new Pair<Stmt, Set<Abstraction>>(null,
-							Collections.newSetFromMap(new IdentityHashMap<Abstraction, Boolean>())));
+					initialStack.push(new Pair<>(null,
+                            Collections.newSetFromMap(new IdentityHashMap<>())));
 					for (SourceContextAndPath context : getPaths(lastTaskId++, abs.getAbstraction(), initialStack)) {
 						results.addResult(abs.getSinkDefinitions(), abs.getAbstraction().getAccessPath(),
 								abs.getSinkStmt(), context.getDefinitions(), context.getAccessPath(), context.getStmt(),

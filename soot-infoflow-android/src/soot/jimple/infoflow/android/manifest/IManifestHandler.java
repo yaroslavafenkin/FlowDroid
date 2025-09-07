@@ -107,7 +107,7 @@ public interface IManifestHandler<A extends IActivity, S extends IService, C ext
 
 		if (entryPoints.isEmpty()){
 			//if no entry point is detected at all, the app is likely be malware, add all components
-			List<IAndroidComponent> allEnabled = getAllComponents().stream().filter(c -> c.isEnabled()).collect(Collectors.toList());
+			List<IAndroidComponent> allEnabled = getAllComponents().stream().filter(c -> c.isEnabled() && c.isExported()).collect(Collectors.toList());
 			allEnabled.forEach(e->entryPoints.add(e.getNameString()));
 		}
 
